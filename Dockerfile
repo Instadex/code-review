@@ -48,7 +48,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY code_review.py repo_id.py hg_metrics.py p4_metrics.py plastic_metrics.py svn_metrics.py vcs_extra.py commit_dedup.py integrity.py code_metrics.py code_review_ui.py summary_xlsx.py highlight.py pr_signals.py count_merged_prs.py github_app_auth.py clone_all_repos.py growdha-ai-labs.svg ./
 COPY tokens.example .
 
-# Bake every tree-sitter grammar the profiler uses into the image. The language pack otherwise
+# Bake every tree-sitter grammar Code Review uses into the image. The language pack otherwise
 # downloads them at run time, and a failed download silently dropped a language from the counts.
 RUN python -c "import code_metrics as m, tree_sitter_language_pack as t; \
 names = sorted(set(m.EXT_LANG.values())); t.download(names); \

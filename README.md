@@ -392,7 +392,7 @@ The for-check output (`for-check.csv`, the `for-check` sheet of `summary.xlsx`, 
 Every run writes two kinds of tamper evidence; there is no switch to turn them off.
 
 - `git/<repo>/integrity.json` — read from the repository while it still exists: the measured branch's HEAD commit and tree id, root commits, a digest of the ref tips, the `git fsck` result, merge / empty-commit / author-date counts and the PR-merge numbering. Anyone holding the repository can recompute these.
-- `INTEGRITY.json` (run root) — SHA-256 of every output file, one chain digest over them, the SHA-256 of the profiler's own `*.py` files, the optional `--integrity-challenge` text, and an HMAC-SHA256 when `PROFILER_INTEGRITY_KEY` is set.
+- `INTEGRITY.json` (run root) — SHA-256 of every output file, one chain digest over them, the SHA-256 of Code Review's own `*.py` files, the optional `--integrity-challenge` text, and an HMAC-SHA256 when `PROFILER_INTEGRITY_KEY` is set.
 
 Check a run folder or zip with:
 

@@ -54,7 +54,7 @@ def _request_json(
         "Accept": "application/vnd.github+json",
         "Authorization": f"{token_type} {token}",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "growdha-ai-labs-profiler",
+        "User-Agent": "growdha-ai-labs-code-review",
     }
     if data is not None:
         headers["Content-Type"] = "application/json"

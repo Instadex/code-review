@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Tamper-evidence for a profiler run.
+"""Tamper-evidence for a Code Review run.
 
 Three layers, none of which sends anything off the machine:
 
@@ -8,12 +8,12 @@ Three layers, none of which sends anything off the machine:
    are merges / empty / author!=committer, and the PR-merge numbering. Anyone holding the repository can recompute
    the commit and tree ids, so these cannot be edited in the CSV without being caught later.
 2. ``INTEGRITY.json`` -- written last, before the zip: SHA-256 of every output file, one chain digest over them,
-   the SHA-256 of the profiler's own ``*.py`` files (compare against the version you handed out), an optional
+   the SHA-256 of Code Review's own ``*.py`` files (compare against the version you handed out), an optional
    challenge string you gave the operator, and an optional HMAC when ``PROFILER_INTEGRITY_KEY`` is set.
 3. ``verify`` -- re-hashes a run folder or zip, checks the HMAC and challenge, cross-checks ``summary.csv`` against
    the per-repo files, and prints red flags about the shape of the history.
 
-Limit: a profiler run on the operator's machine proves consistency, not honesty. Whoever controls the machine and
+Limit: a Code Review run on the operator's machine proves consistency, not honesty. Whoever controls the machine and
 the key can regenerate every file. The independent check is a spot re-profile of repositories you hold: the
 ``head_tree`` / ``head_commit`` values in integrity.json must match.
 
@@ -289,7 +289,7 @@ def verify_run(path: Path, key: str = "", challenge: str = "") -> dict:
 
             facts_path = d / REPO_FILE
             if not facts_path.exists():
-                flags.append(f"{repo}: no integrity.json (older profiler)")
+                flags.append(f"{repo}: no integrity.json (older Code Review version)")
                 continue
             facts = json.loads(facts_path.read_text(encoding="utf-8"))
             if facts.get("error"):
