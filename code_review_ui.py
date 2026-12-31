@@ -32,6 +32,7 @@ SUPPORT_LOG_DIR = DEFAULT_OUTPUT / "support-logs"
 UI_LOG_PATH = SUPPORT_LOG_DIR / "ui.log"
 STATE_FILE = DEFAULT_OUTPUT / ".ui_state.json"
 LOGO_PATH = ROOT / "growdha-ai-labs.svg"
+LOCAL_GUIDE_PATH = ROOT / "docs" / "Code-Review-User-Guide.pdf"
 CSRF_TOKEN = secrets.token_urlsafe(32)
 UI_LOG_LOCK = threading.Lock()
 # Serializes building/reading the download archive so concurrent /download/zip
@@ -831,6 +832,11 @@ def page() -> str:
   .platform-help{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 10px;margin:8px 0 14px;font-size:13px;color:var(--muted)}
   .platform-help a{color:var(--blue-deep);font-weight:650;text-decoration:underline;text-underline-offset:3px}
   .platform-help a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+  .local-guide{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 18px;margin-top:20px;padding:13px 16px;border:1px solid #c7dcf2;border-radius:12px;background:rgba(255,255,255,.86);max-width:760px}
+  .local-guide strong{display:block;color:var(--ink);font-size:14px}
+  .local-guide span{display:block;color:var(--muted);font-size:13px}
+  .local-guide a{color:var(--blue-deep);font-weight:650;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .local-guide a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
   .analysis-note{display:flex;align-items:baseline;gap:9px;margin-top:17px;color:var(--muted);font-size:13px;line-height:1.5;max-width:760px}
   .analysis-note strong{color:var(--blue-deep);white-space:nowrap}
   @media (max-width:560px){.analysis-note{display:block}.analysis-note strong{display:block;margin-bottom:3px}}
@@ -981,7 +987,9 @@ def page() -> str:
 </div></header>
 <main>
 <section class="hero">
-  <div class="hero-copy"><p class="eyebrow">Repository insights, made clear</p><h2>A clearer picture of your codebase.</h2><p class="lead">Choose repositories, run an analysis, and explore the results in one place.</p><div class="analysis-note"><strong>How it works</strong><span>Analysis runs on this server. Hosted platforms are contacted for the repositories you select. The output archive excludes source files.</span></div></div>
+  <div class="hero-copy"><p class="eyebrow">Repository insights, made clear</p><h2>A clearer picture of your codebase.</h2><p class="lead">Choose repositories, run an analysis, and explore the results in one place.</p><div class="analysis-note"><strong>How it works</strong><span>Analysis runs on this server. Hosted platforms are contacted for the repositories you select. The output archive excludes source files.</span></div>
+    <div class="local-guide"><div><strong>Analyse repositories on your computer</strong><span>Follow the terminal setup and local Git analysis steps.</span></div><a href="/guide/local-analysis.pdf" target="_blank" rel="noopener">Open local analysis guide (PDF) ↗</a></div>
+  </div>
 </section>
 <div class="workspace-grid">
 <section class="setup-panel" aria-labelledby="setup-heading">
@@ -1915,6 +1923,12 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:  # noqa: N802
         path = urlparse(self.path).path
         query = parse_qs(urlparse(self.path).query)
+        if path == "/guide/local-analysis.pdf":
+            if not LOCAL_GUIDE_PATH.is_file():
+                self.respond(HTTPStatus.NOT_FOUND, "text/plain", "Guide unavailable.")
+                return
+            self.respond_file(LOCAL_GUIDE_PATH, LOCAL_GUIDE_PATH.name, "application/pdf", attachment=False)
+            return
         if path == "/logo.svg":
             if not LOGO_PATH.is_file():
                 self.respond(HTTPStatus.NOT_FOUND, "text/plain", "Logo unavailable.")

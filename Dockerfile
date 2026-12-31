@@ -47,6 +47,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY code_review.py repo_id.py hg_metrics.py p4_metrics.py plastic_metrics.py svn_metrics.py vcs_extra.py commit_dedup.py integrity.py code_metrics.py code_review_ui.py summary_xlsx.py highlight.py pr_signals.py count_merged_prs.py github_app_auth.py clone_all_repos.py growdha-ai-labs.svg ./
 COPY tokens.example .
+COPY docs/Code-Review-User-Guide.pdf ./docs/Code-Review-User-Guide.pdf
 
 # Bake every tree-sitter grammar Code Review uses into the image. The language pack otherwise
 # downloads them at run time, and a failed download silently dropped a language from the counts.
